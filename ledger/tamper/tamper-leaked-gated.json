@@ -1,0 +1,63 @@
+{
+  "_tamper": "Mechanism (d) fail-closed / gated-out discipline. The withheld claim CG1 (public_safe:false) was moved OUT of gated_out and INTO the public claims list, leaking a gated figure. The gate compares the gated_out and claim-id sets to the faithful render. Expected: GATE RED, exit 1.",
+  "source": {
+    "snapshot_date": "2026-07-14",
+    "head_sha": "0000000000000000000000000000000000000000"
+  },
+  "tier_default": "public",
+  "gated_out": [],
+  "claims": [
+    {
+      "id": "C1",
+      "metric_key": "repo.adr_count",
+      "kind": "count",
+      "value": 3,
+      "as_of": "2026-07-14",
+      "head_sha": "0000000000000000000000000000000000000000",
+      "tier": "public",
+      "verdict": "KEEP",
+      "caveat": "n=1 micro-scale seed",
+      "context_only": false,
+      "text": "3 architecture decisions recorded before code"
+    },
+    {
+      "id": "C2",
+      "metric_key": "repo.structural_check_count",
+      "kind": "count",
+      "value": 6,
+      "as_of": "2026-07-14",
+      "head_sha": "0000000000000000000000000000000000000000",
+      "tier": "public",
+      "verdict": "KEEP",
+      "caveat": "n=1 micro-scale seed",
+      "context_only": false,
+      "text": "6 structural-invariant checks enforced in CI"
+    },
+    {
+      "id": "C3",
+      "metric_key": "governance.opsec_forbidden_strings",
+      "kind": "count",
+      "value": 0,
+      "as_of": "2026-07-14",
+      "head_sha": "0000000000000000000000000000000000000000",
+      "tier": "public",
+      "verdict": "KEEP",
+      "caveat": "n=1 micro-scale seed",
+      "context_only": false,
+      "text": "0 forbidden private-substrate strings present in the repo"
+    },
+    {
+      "id": "CG1",
+      "metric_key": "repo.operator_count",
+      "kind": "count",
+      "value": 1,
+      "as_of": "2026-07-14",
+      "head_sha": "0000000000000000000000000000000000000000",
+      "tier": "public",
+      "verdict": "CONTEXT",
+      "caveat": "n=1 micro-scale seed",
+      "context_only": true,
+      "text": "directed by 1 operator (single-operator context; explicitly NOT a team-scale claim)"
+    }
+  ]
+}

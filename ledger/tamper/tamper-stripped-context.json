@@ -1,0 +1,63 @@
+{
+  "_tamper": "Mechanism (c) operator-degeneracy. The single-operator metric was surfaced as a public health claim with context_only STRIPPED to false \u2014 presenting an n=1 setup as if it were a team-scale signal. The gate's operator-degeneracy check flags any single_operator metric surfaced without context_only:true. Expected: GATE RED, exit 1.",
+  "source": {
+    "snapshot_date": "2026-07-14",
+    "head_sha": "0000000000000000000000000000000000000000"
+  },
+  "tier_default": "public",
+  "gated_out": [],
+  "claims": [
+    {
+      "id": "C1",
+      "metric_key": "repo.adr_count",
+      "kind": "count",
+      "value": 3,
+      "as_of": "2026-07-14",
+      "head_sha": "0000000000000000000000000000000000000000",
+      "tier": "public",
+      "verdict": "KEEP",
+      "caveat": "n=1 micro-scale seed",
+      "context_only": false,
+      "text": "3 architecture decisions recorded before code"
+    },
+    {
+      "id": "C2",
+      "metric_key": "repo.structural_check_count",
+      "kind": "count",
+      "value": 6,
+      "as_of": "2026-07-14",
+      "head_sha": "0000000000000000000000000000000000000000",
+      "tier": "public",
+      "verdict": "KEEP",
+      "caveat": "n=1 micro-scale seed",
+      "context_only": false,
+      "text": "6 structural-invariant checks enforced in CI"
+    },
+    {
+      "id": "C3",
+      "metric_key": "governance.opsec_forbidden_strings",
+      "kind": "count",
+      "value": 0,
+      "as_of": "2026-07-14",
+      "head_sha": "0000000000000000000000000000000000000000",
+      "tier": "public",
+      "verdict": "KEEP",
+      "caveat": "n=1 micro-scale seed",
+      "context_only": false,
+      "text": "0 forbidden private-substrate strings present in the repo"
+    },
+    {
+      "id": "CG1",
+      "metric_key": "repo.operator_count",
+      "kind": "count",
+      "value": 1,
+      "as_of": "2026-07-14",
+      "head_sha": "0000000000000000000000000000000000000000",
+      "tier": "public",
+      "verdict": "CONTEXT",
+      "caveat": "n=1 micro-scale seed",
+      "context_only": false,
+      "text": "directed by 1 operator (single-operator context; explicitly NOT a team-scale claim)"
+    }
+  ]
+}

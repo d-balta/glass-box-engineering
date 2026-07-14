@@ -1,0 +1,52 @@
+{
+  "_comment": "Committed, rendered evidence pack. This is the file the drift-gate audits: it re-derives a faithful pack from ledger/metrics-2026-07-14.json via governance/audit_ledger.py and fails RED if this committed pack disagrees. Do not hand-edit values; regenerate with `python3 governance/audit_ledger.py render`.",
+  "source": {
+    "snapshot_date": "2026-07-14",
+    "head_sha": "0000000000000000000000000000000000000000"
+  },
+  "tier_default": "public",
+  "gated_out": [
+    "CG1"
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "metric_key": "repo.adr_count",
+      "kind": "count",
+      "value": 3,
+      "as_of": "2026-07-14",
+      "head_sha": "0000000000000000000000000000000000000000",
+      "tier": "public",
+      "verdict": "KEEP",
+      "caveat": "n=1 micro-scale seed",
+      "context_only": false,
+      "text": "3 architecture decisions recorded before code"
+    },
+    {
+      "id": "C2",
+      "metric_key": "repo.structural_check_count",
+      "kind": "count",
+      "value": 6,
+      "as_of": "2026-07-14",
+      "head_sha": "0000000000000000000000000000000000000000",
+      "tier": "public",
+      "verdict": "KEEP",
+      "caveat": "n=1 micro-scale seed",
+      "context_only": false,
+      "text": "6 structural-invariant checks enforced in CI"
+    },
+    {
+      "id": "C3",
+      "metric_key": "governance.opsec_forbidden_strings",
+      "kind": "count",
+      "value": 0,
+      "as_of": "2026-07-14",
+      "head_sha": "0000000000000000000000000000000000000000",
+      "tier": "public",
+      "verdict": "KEEP",
+      "caveat": "n=1 micro-scale seed",
+      "context_only": false,
+      "text": "0 forbidden private-substrate strings present in the repo"
+    }
+  ]
+}

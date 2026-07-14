@@ -1,0 +1,21 @@
+{
+  "description": "Per-metric applicability catalog. verdict controls whether a metric may be surfaced as a public health claim. KEEP = safe health claim. DEFER = a delivery-dimension metric that must not be surfaced AS health. DROP-HERE = not meaningful at this scale, never surface. CONTEXT = surface only with context_only:true and its stated condition.",
+  "metrics": {
+    "repo.adr_count": {
+      "applicability": {"verdict": "KEEP"},
+      "dimension": "health"
+    },
+    "repo.structural_check_count": {
+      "applicability": {"verdict": "KEEP"},
+      "dimension": "health"
+    },
+    "governance.opsec_forbidden_strings": {
+      "applicability": {"verdict": "KEEP"},
+      "dimension": "health"
+    },
+    "repo.operator_count": {
+      "applicability": {"verdict": "CONTEXT", "condition": "single_operator"},
+      "dimension": "context"
+    }
+  }
+}

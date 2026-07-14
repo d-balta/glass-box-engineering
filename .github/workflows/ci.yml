@@ -1,0 +1,65 @@
+name: governance-gate
+
+# The visible gate. Every push and PR runs the same structural invariants and
+# the dogfooded claims-auditor gate that ADR-001 / ADR-002 describe. A red run
+# here blocks the merge — governance is enforced, not asserted.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  governance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install test deps
+        run: python -m pip install --upgrade pip pytest
+
+      # (OPSEC) — the non-negotiable one. Zero private substrate in the repo.
+      - name: OPSEC — no private-substrate strings
+        run: python3 governance/check_forbidden_strings.py
+
+      # Decisions-before-code, and the published ADR count matches reality.
+      - name: ADR-ledger integrity
+        run: python3 governance/check_adr_ledger.py
+
+      # (a) drift-gate — the committed evidence pack must match regenerated reality.
+      #     The GREEN line doubles as an execution receipt for the next step.
+      - name: Claims drift-gate (honest pack must be GREEN)
+        run: python3 governance/audit_ledger.py gate ledger/evidence-pack.json
+
+      # (b) false-green detector — prove the gate above actually consumed reality.
+      - name: False-green meta-check
+        run: python3 governance/audit_ledger.py meta-check
+
+      # The gate is proven, not asserted: every tamper fixture MUST turn it red,
+      # and the OPSEC/ADR/drift invariants all pass. pytest covers all of it.
+      - name: Structural-invariant test suite
+        run: python3 -m pytest governance/test_invariants.py -v
+
+      # Negative control, made visible in the log: show the gate going RED on a
+      # tampered pack (expected). Fails the job only if the gate did NOT catch it.
+      - name: Negative control — tamper must be caught
+        run: |
+          set +e
+          python3 governance/audit_ledger.py gate ledger/tamper/tamper-forged-sha.json \
+            --receipt generated/negctrl-receipt.json
+          rc=$?
+          set -e
+          if [ "$rc" -ne 1 ]; then
+            echo "::error::gate did NOT catch a forged-sha tamper (rc=$rc) — the gate is inert"
+            exit 1
+          fi
+          echo "OK: gate correctly rejected the tampered pack (rc=1)."

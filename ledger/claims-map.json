@@ -1,0 +1,41 @@
+{
+  "description": "Maps public claim ids to snapshot metric keys. framing is a template with a single {value} token substituted from the snapshot at render time (no naked numbers). public_safe:false claims are withheld into gated_out. context_only:true marks claims that must never be read as a scale/health signal.",
+  "claims": [
+    {
+      "id": "C1",
+      "metric_key": "repo.adr_count",
+      "kind": "count",
+      "framing": "{value} architecture decisions recorded before code",
+      "public_safe": true,
+      "context_only": false,
+      "gate": null
+    },
+    {
+      "id": "C2",
+      "metric_key": "repo.structural_check_count",
+      "kind": "count",
+      "framing": "{value} structural-invariant checks enforced in CI",
+      "public_safe": true,
+      "context_only": false,
+      "gate": null
+    },
+    {
+      "id": "C3",
+      "metric_key": "governance.opsec_forbidden_strings",
+      "kind": "count",
+      "framing": "{value} forbidden private-substrate strings present in the repo",
+      "public_safe": true,
+      "context_only": false,
+      "gate": null
+    },
+    {
+      "id": "CG1",
+      "metric_key": "repo.operator_count",
+      "kind": "count",
+      "framing": "directed by {value} operator (single-operator context; explicitly NOT a team-scale claim)",
+      "public_safe": false,
+      "context_only": true,
+      "gate": "single_operator"
+    }
+  ]
+}

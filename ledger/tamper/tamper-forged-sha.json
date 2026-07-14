@@ -1,0 +1,52 @@
+{
+  "_tamper": "Mechanism (a) drift-gate. source.head_sha was forged to a sha that does not match the snapshot the pack cites. The gate compares committed head_sha to the snapshot's head_sha. Expected: GATE RED, exit 1.",
+  "source": {
+    "snapshot_date": "2026-07-14",
+    "head_sha": "deadbeefdeadbeefdeadbeefdeadbeefdeadbeef"
+  },
+  "tier_default": "public",
+  "gated_out": [
+    "CG1"
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "metric_key": "repo.adr_count",
+      "kind": "count",
+      "value": 3,
+      "as_of": "2026-07-14",
+      "head_sha": "0000000000000000000000000000000000000000",
+      "tier": "public",
+      "verdict": "KEEP",
+      "caveat": "n=1 micro-scale seed",
+      "context_only": false,
+      "text": "3 architecture decisions recorded before code"
+    },
+    {
+      "id": "C2",
+      "metric_key": "repo.structural_check_count",
+      "kind": "count",
+      "value": 6,
+      "as_of": "2026-07-14",
+      "head_sha": "0000000000000000000000000000000000000000",
+      "tier": "public",
+      "verdict": "KEEP",
+      "caveat": "n=1 micro-scale seed",
+      "context_only": false,
+      "text": "6 structural-invariant checks enforced in CI"
+    },
+    {
+      "id": "C3",
+      "metric_key": "governance.opsec_forbidden_strings",
+      "kind": "count",
+      "value": 0,
+      "as_of": "2026-07-14",
+      "head_sha": "0000000000000000000000000000000000000000",
+      "tier": "public",
+      "verdict": "KEEP",
+      "caveat": "n=1 micro-scale seed",
+      "context_only": false,
+      "text": "0 forbidden private-substrate strings present in the repo"
+    }
+  ]
+}

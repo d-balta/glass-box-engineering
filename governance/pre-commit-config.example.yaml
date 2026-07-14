@@ -1,0 +1,39 @@
+# Local governance gate — the same checks CI runs, run before every commit.
+#
+# Install:
+#   pip install pre-commit
+#   cp governance/pre-commit-config.example.yaml .pre-commit-config.yaml
+#   pre-commit install
+#
+# The OPSEC hook is intentionally first: if a private-substrate string is about
+# to be committed, the commit is blocked before anything else runs.
+repos:
+  - repo: local
+    hooks:
+      - id: opsec-forbidden-strings
+        name: OPSEC — no private-substrate strings
+        entry: python3 governance/check_forbidden_strings.py
+        language: system
+        pass_filenames: false
+        always_run: true
+
+      - id: adr-ledger-integrity
+        name: ADR-ledger integrity (decisions before code)
+        entry: python3 governance/check_adr_ledger.py
+        language: system
+        pass_filenames: false
+        files: '^(docs/adr/|ledger/)'
+
+      - id: claims-drift-gate
+        name: Claims drift-gate (evidence pack vs regenerated reality)
+        entry: python3 governance/audit_ledger.py gate ledger/evidence-pack.json
+        language: system
+        pass_filenames: false
+        files: '^ledger/'
+
+      - id: claims-meta-check
+        name: False-green meta-check
+        entry: python3 governance/audit_ledger.py meta-check
+        language: system
+        pass_filenames: false
+        files: '^ledger/'

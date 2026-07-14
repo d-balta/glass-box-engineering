@@ -1,0 +1,11 @@
+{
+  "as_of": "2026-07-14",
+  "head_sha": "0000000000000000000000000000000000000000",
+  "note": "Seed snapshot. head_sha is the all-zero sentinel because the seed pack is authored BEFORE the first commit exists. The operator repins it to the real commit sha in the first forward commit; the drift-gate then enforces it. See SESSION-LOG.md.",
+  "metrics": {
+    "repo.adr_count": 3,
+    "repo.structural_check_count": 6,
+    "governance.opsec_forbidden_strings": 0,
+    "repo.operator_count": 1
+  }
+}
